@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08111f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="5 Day Fit" />
+    <title>5 Day Fit Tracker</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen screen-active" data-screen="today">
+        <header class="hero">
+          <img class="hero-art" src="./assets/app-energy.png" alt="" />
+          <div class="hero-shade"></div>
+          <div class="hero-top">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h1>5 Day Fit</h1>
+            </div>
+            <button class="icon-button" data-tab-jump="log" aria-label="Add log entry">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="hero-metrics" id="heroMetrics"></div>
+        </header>
+
+        <section class="section-stack">
+          <div class="status-strip">
+            <div><small>Mode</small><strong id="weightValue">Exercise</strong></div>
+            <div><small>Workout</small><strong id="workoutValue">Today</strong></div>
+            <div><small>Logged</small><strong id="todayLogged">0 items</strong></div>
+          </div>
+
+          <article class="install-card">
+            <div>
+              <strong>Standalone app ready</strong>
+              <small id="storageStatus">Saved locally on this device</small>
+            </div>
+            <button class="install-button" id="installButton" type="button">Install</button>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Dashboard</p>
+                <h2>Exercise Averages</h2>
+              </div>
+            </div>
+            <div class="average-grid">
+              <div><small>7 Day Avg</small><strong id="avg7Exercises">0</strong></div>
+              <div><small>7 Day Full</small><strong id="avg7Full">0%</strong></div>
+              <div><small>30 Day Avg</small><strong id="avg30Exercises">0</strong></div>
+              <div><small>30 Day Full</small><strong id="avg30Full">0%</strong></div>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="log">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Daily Log</p>
+            <h1>Session Log</h1>
+          </div>
+        </header>
+
+        <section class="entry-form panel" id="datePanel">
+          <div class="date-card">
+            <label>
+              <span>Logging Date</span>
+              <input id="entryDate" type="date" />
+            </label>
+            <strong id="entryWeekday">Today</strong>
+          </div>
+          <div class="quick-dates">
+            <button type="button" data-date-shift="-1">Yesterday</button>
+            <button type="button" data-date-shift="0">Today</button>
+            <button type="button" data-date-shift="1">Tomorrow</button>
+          </div>
+        </section>
+
+        <article class="panel accent-panel session-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" id="sessionDateLabel">Session</p>
+              <h2 id="sessionTitle">Workout</h2>
+            </div>
+            <span class="pill" id="sessionCount">0 moves</span>
+          </div>
+          <div class="movement-list" id="todayMoves"></div>
+          <div class="session-editor">
+            <label>
+              <span>Add Exercise</span>
+              <input id="addExerciseName" list="entryOptions" type="text" placeholder="Exercise name" />
+              <datalist id="entryOptions"></datalist>
+            </label>
+            <div class="field-row">
+              <label><span>Sets</span><select id="addExerciseSets"></select></label>
+              <label><span>Reps / Time</span><select id="addExerciseReps"></select></label>
+            </div>
+            <button class="secondary-action" id="addExerciseButton" type="button">Add to Selected Day</button>
+          </div>
+        </article>
+
+        <section class="timeline-header">
+          <div><p class="eyebrow">Selected Day</p><h2>Activity Log</h2></div>
+          <span class="badge" id="entryCount">0 entries</span>
+        </section>
+        <section class="timeline" id="timeline"></section>
+
+        <section class="local-tools">
+          <button class="secondary-action" id="exportButton" type="button">Export Local Data</button>
+          <button class="secondary-action danger" id="clearButton" type="button">Clear Device Data</button>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="progress">
+        <header class="top-bar"><div><p class="eyebrow">Progress</p><h1>Performance</h1></div></header>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Exercises</p><h2>Completion</h2></div></div><div id="progressRows" class="progress-rows"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Training</p><h2>Summary</h2></div></div><div class="measure-grid" id="measureGrid"></div></article>
+      </section>
+
+      <section class="screen" data-screen="plan">
+        <header class="top-bar"><div><p class="eyebrow">Plan</p><h1>Workout Split</h1></div></header>
+        <section class="plan-list" id="planList"></section>
+      </section>
+    </main>
+
+    <nav class="tab-bar">
+      <button class="tab-active" data-tab="today"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></button>
+      <button data-tab="log"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Log</span></button>
+      <button data-tab="progress"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-5M13 16V8M18 16v-8"/></svg><span>Progress</span></button>
+      <button data-tab="plan"><svg viewBox="0 0 24 24"><path d="M7 4h10M7 20h10M6 8h12v8H6z"/></svg><span>Plan</span></button>
+    </nav>
+
+    <script src="./app.js?v=20260626-five-day-sheet"></script>
+  </body>
+</html>
